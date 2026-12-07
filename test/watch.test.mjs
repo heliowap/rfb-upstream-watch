@@ -421,7 +421,7 @@ describe("keep-alive", () => {
     });
 
     assert.deepEqual(Object.keys(result.files), ["keepalive.txt"]);
-    assert.match(result.files["keepalive.txt"], /^2027-03-10\n/);
+    assert.match(result.files["keepalive.txt"], /^2027-03-10T12:00:00.000Z\n/);
     assert.equal(result.message, "Mantém o agendamento ativo\n");
   });
 

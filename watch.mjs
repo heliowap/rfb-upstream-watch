@@ -405,7 +405,7 @@ export async function run({
   if (apply && notes.length > 0) files["pins.json"] = `${JSON.stringify(next, null, 2)}\n`;
   if (apply && notes.length === 0 && keepAliveDue(lastCommitAt, now)) {
     files["keepalive.txt"] =
-      `${context.today}\n\nCommit de manutenção: o GitHub desativa o agendamento de um repositório público após 60 dias sem atividade.\n`;
+      `${now.toISOString()}\n\nCommit de manutenção: o GitHub desativa o agendamento de um repositório público após 60 dias sem atividade.\n`;
     notes.push("Mantém o agendamento ativo");
     log(`● keep-alive: last commit on ${lastCommitAt.slice(0, 10)}, committing keepalive.txt`);
   }
