@@ -1,0 +1,3 @@
+2026-12-07
+
+Commit de manutenção: o GitHub desativa o agendamento de um repositório público após 60 dias sem atividade.

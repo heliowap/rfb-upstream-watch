@@ -1,0 +1,61 @@
+name: Vigia
+
+# Compares the Receita Federal's official repositories with pins.json, files or refreshes a
+# review issue in the target tracker, and commits the new state back to this repository.
+on:
+  schedule:
+    # Weekdays at 09:17 UTC (06:17 in Brasília). Off the hour, when scheduled runs queue up.
+    - cron: "17 9 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Verificar os repositórios da Receita Federal
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Testes
+        run: node --test
+
+      # A push only runs the tests: the watch runs on the schedule and by hand.
+      - name: Vigiar
+        if: github.event_name != 'push'
+        run: node watch.mjs --apply
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TARGET_REPO: ${{ secrets.TARGET_REPO }}
+          TARGET_TOKEN: ${{ secrets.TARGET_TOKEN }}
+          COMMIT_MESSAGE_FILE: ${{ runner.temp }}/commit-message
+
+      # Runs even when one repository failed, so the issues already filed are recorded.
+      - name: Registrar o estado
+        if: github.event_name != 'push' && !cancelled()
+        env:
+          COMMIT_MESSAGE_FILE: ${{ runner.temp }}/commit-message
+        run: |
+          if [ ! -f "$COMMIT_MESSAGE_FILE" ]; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pins.json keepalive.txt
+          git commit --quiet -F "$COMMIT_MESSAGE_FILE"
+          git pull --quiet --rebase origin "$GITHUB_REF_NAME"
+          git push --quiet origin "HEAD:$GITHUB_REF_NAME"
+          git log -1 --format='Committed %h: %s'
