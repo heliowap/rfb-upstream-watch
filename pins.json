@@ -15,5 +15,61 @@
       "reviewed": "8d79e6b2f7fad6375340afcb51c85ed370c64a14",
       "reviewedOn": "2026-12-07"
     }
+  ],
+  "pages": [
+    {
+      "name": "Notas técnicas e anexos da reforma tributária",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc",
+      "reviewed": {
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/anexovi-leiautesrn_rtc_ibscbs-v1-01-03-nt004.xlsx": "HTTP 401",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/nfse-esquemas_xsd-rtc-v1-00-20251210.zip": "HTTP 401",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/nt-004-se-cgnfse-novo-layout-rtc-v2-00-20251210.pdf": "HTTP 401",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx": "12cc80bc92687856b47e961b98cdbaa3f8cae568c099b3ef71994e73482ac7d0",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-02-00.xlsx": "787bdaa3ba0d1bd89355c2a3539d232d223e105008b1831c603bdb56c0b4a267",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-03-00-2013-nt007.xlsx": "5b053aada7434c2e25551911917f4d30cdaccd2ca312b1dd9a3cb4241b81b6de",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-04-02-nt009.xlsx": "5c585d80f6c789bd0180131ae526829ced4a4833d89c7d0c323be8965c319697",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovii-indop_ibscbs_v1-00-00.xlsx": "f60057126162c7e81d94cb12b7369f9f80d6540c7794cf14afdd55ddebd9b2b1",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovii-indop_ibscbs_v1-01-00.xlsx": "9755cd6742b76286cce9f8710cd914b719552d7e3478f30f52a2c1f6cf5918b0",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovii-indop_ibscbs_v1-03-00-nt009.xlsx": "95f30a44ee94adeea57fb92f3a0337b1e62fdc106f393e73894087889be9e5aa",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexoviii-correlacaoitemnbsindopcclasstrib_ibscbs_v1-00-00.xlsx": "86c3e30fef9186472a4b4eabae79d471aaa62699497d200f478c7fa95ef326bf",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexoviii-correlacaoitemnbsindopcclasstrib_ibscbs_v1-01-00.xlsx": "a21be0e86b7ae2c0c1cfec4ef0d398b96520345790b50f79e4c5b7d1dfe32fb3",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nota-tecnica-001-se-cgnfse-novo-layout-rtc.pdf": "4adabe0b9085f321f5aff81deadb6813befd843ed650b8ef9d399c8795015217",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-003-1-2-se-cgnfse-novo-layout-rtc.pdf": "2b88fd94638cb9a4dedcc8374220f013bd7a1131990364257a1e4e96be7812d7",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-005-se-cgnfse-novo-layout-rtc.pdf": "c4edd43536dd69b370704532f64c1bdb2a754ac89dd5eb84b16ad9efb3d4d8fb",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-006-se-cgnfse-leiaute-nfse-via.pdf": "c6b7fd8a47c15f59766d974c62edb5fc8c94f3dac4e8f9e26e16ddff6dcb944b",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-007-se-cgnfse-v1-0.pdf": "24e46b39fcf73d40b8241147b2c0607159893fd5934f16f63f3103343972cf05",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-008-se-cgnfse-danfse-v1-03.pdf": "4da7e6d462d0b7259d5dad9952148b737a0cc45abc34a771d88a4d8da6127d1e",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-009-se-cgnfse-v1-02.pdf": "1f68683881d15ec09af01a786ed52861dad0af18d5878665d23d082a5f75a3b0",
+        "https://www.gov.br/nfse/pt-br/nfs-e-via/documentacao-tecnica/notas-tecnicas/nt-010-se-cgnfse-leiaute-nfse-via-v-1.00.pdf": "18cd169f76f7f94975f031d7d14d39baa67c42714d2f031c2b62d791589af104"
+      },
+      "reviewedOn": "2026-12-14"
+    },
+    {
+      "name": "Documentação atual (leiautes de produção)",
+      "url": "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
+      "reviewed": {
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-a-municipio-ibge-paises-iso2-snnfse-v1.00-20251210.xlsx": "238b715ab2dcc2c9e0857c44d69048e0af806b45ec8499568342de4a37f4419d",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-b-nbs2-lista-servico-nacional-snnfse-v1.01-20260122.xlsx": "e74b0be8ad204e458932efb1716225a3fb5703a84e5475ce5c4c6789d1c61b1a",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-c-indop-ibscbs-snnfse-v1.01.xlsx": "f59f066c5c3584ac26cc07d9b23f9fb6713e4bc9212b5e37fededf9244f29d15",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-i-sefin-adn-dps-nfse-snnfse-v1.01-20260209.xlsx": "de5bc492959eadc8bfa7540e16939995924f2188f743648eaf84d3b31e9eeb7c",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.01-20260122.xlsx": "5abe83d7e51023ffa979cc466c628399f3e4bbf03c293b5b1a0817e873eb428e",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.02-20261208.xlsx": "134e0cc3a449c7b74b7148148d8a25345d81d7b419146faaf5269332a88ca37c",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-iii-cnc-snnfse-v1.00-20251216.xlsx": "dce1b5b49a0cce5bcd8ac8a8e06fe36eb1e695d08a1da9fefadffc68eecd97da",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-iv-adn-snnfse-v1.00-20251216.xlsx": "fa778d0b6e58d62d90d72225b0495805108a4f4983ac77076044a21d8036302f",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-v-painel-adm-municipal-snnfse-v1.00-20251216.xlsx": "74da67e240f80533deb2053610cfc4d7c52a0a1ae001ffa273c43bf508b22a89",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_i-sefin_adn-dps_nfse-snnfse-v1-02-20261210.xlsx": "8cfdca673129cba16ec570a6cc87a13251b367f14947f7e6c11e6f82ca068f6a",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.01-20260209.zip": "e7935cbd9470527c6cc32984c1b2263e614183bf0139ce2733eaaed2de9a8072",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.02-20261208.zip": "1674752917cda3f7d7ba318c4550e2dd9a1c5af93009680f24f42616db4529e3",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/guia-emissor-publico-nacional-web-snnfse-erv-v1.4-20261208.pdf": "322e5c5c86163dd18fe565d9887dd4ef1a28b20ea2ac36db1b1b14ece60186ec",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/guia-painel-administrativo-municipal-snnfse-v1.4-20261208.pdf": "c3a366db606ad7b2d16d47826f1e0376191561026cae1e60c66f6d8dccf30e99",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-contribuintes-api-adn-snnfse-v1-1-20261103.pdf": "f3c7cf067a51a768c1d60b94d4b13be2d505528885df576af1668832164f7212",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-contribuintes-emissor-publico-api-emissao-decisao-administrativa-judicial-v1.0-20260126.pdf": "f6d39849f57ed48893fa435f69069edfaa1154b067c286e73514ff870814ce69",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-contribuintes-emissor-publico-api-snnfse-v1.0-20250317.pdf": "ac2f36e34ff565cc36d67c5d67415c33cc09f27b2dea006e8da9bcd2ddce5581",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-municipios-api-adn-snnfse-v2.0-20251125.pdf": "58961f610d204a8cccc872b42cfbf1cadd55f0e502855a3065e303dd9993271c",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-municipios-cnc-api-snnfse-v1.0-20250325.pdf": "378624952822e466edaaebaa5b49c89aff54d36a7a8808f781c991459fa0b449",
+        "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-municipios-emissor-publico-api-snnfse-v1.0-20250317.pdf": "3b5e982be9298ecc72ee254e26eb6824dc13d2e05704a83f01aa7a8fd321916e"
+      },
+      "reviewedOn": "2026-12-14"
+    }
   ]
 }

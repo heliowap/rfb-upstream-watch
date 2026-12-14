@@ -1,13 +1,19 @@
 # rfb-upstream-watch
 
-Vigia os repositórios públicos da Receita Federal no GitHub e abre uma issue de revisão num
-tracker privado quando um deles muda.
+Vigia os repositórios públicos da Receita Federal no GitHub e os arquivos publicados em duas
+páginas do Portal Nacional da NFS-e, e abre uma issue de revisão num tracker privado quando um
+deles muda.
 
 | Repositório vigiado                               |
 | ------------------------------------------------- |
 | `ReceitaFederal/calculadora-rtc-regime-regular`   |
 | `ReceitaFederal/calculadora-rtc-simples-nacional` |
 | `ReceitaFederal/calculadora-rtc-gerador-danfse`   |
+
+| Página vigiada                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------- |
+| [Notas técnicas e anexos da reforma tributária](https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc)              |
+| [Documentação atual (leiautes de produção)](https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual) |
 
 ## Como funciona
 
@@ -30,6 +36,19 @@ Fechar a issue é o único passo humano: a execução seguinte grava a revisão 
 A issue lista os commits novos e os arquivos alterados por tipo: tabelas em SQL, XSD, notas
 técnicas, casos de teste e código. Se o histórico foi reescrito, ela avisa e lista os commits
 mais recentes.
+
+### Páginas do Portal Nacional
+
+Para cada página, `pins.json` guarda em `reviewed` o endereço de cada arquivo publicado (PDF,
+planilha, ZIP, XSD) e o SHA-256 do conteúdo baixado por `@@download/file`. O endereço puro
+devolve uma página HTML que muda a cada visita. O estado de cada página segue a tabela acima,
+com o conjunto de arquivos no lugar do commit: há no máximo uma issue aberta por página, que
+lista os arquivos novos, retirados e alterados no mesmo endereço.
+
+Um arquivo que deixa de carregar com erro 4xx fica registrado com o status, por exemplo
+`HTTP 401` para os arquivos da Produção Restrita que exigem acesso. Erro 5xx ou de rede não muda
+nada: a página é conferida de novo na execução seguinte. A linha de base de `reviewed` é o
+conteúdo das páginas em 14/12/2026. O vigia só guarda endereços públicos e resumos dos arquivos.
 
 ## Agendamento
 

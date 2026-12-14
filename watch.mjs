@@ -1,4 +1,5 @@
-// Upstream watch: turns changes in the Receita Federal's official repositories into review issues.
+// Upstream watch: turns changes in the Receita Federal's official repositories and in the files
+// published on the Portal Nacional da NFS-e into review issues.
 //
 // pins.json keeps, per upstream repository, the commit whose rules were last reviewed
 // (`reviewed`) and, while a review is open, the head it covers and the issue filed for it
@@ -8,6 +9,9 @@
 //   no pending, head moved              file a review issue, record pending
 //   pending, issue open, head moved     refresh the issue and comment, move pending.head
 //   pending, issue closed               reviewed = pending.head, clear pending, then check again
+//
+// Each watched page of the Portal Nacional works the same way, with the set of published files
+// (address and SHA-256 of each) in place of the commit.
 //
 // Closing the issue is the only human act: the next run records the review here.
 //
@@ -20,6 +24,7 @@
 //   TARGET_TOKEN          token with Issues read and write on TARGET_REPO
 //   COMMIT_MESSAGE_FILE   with --apply, where to write the commit message when a file changed
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
@@ -83,6 +88,9 @@ const short = (sha) => sha.slice(0, 7);
 const day = (commit) => commit.commit.committer.date.slice(0, 10);
 const subject = (commit) => commit.commit.message.split("\n")[0];
 const marker = (repo, head = "") => `<!-- upstream-watch:${repo}@${head}`;
+const PORTAL_AGENT = "rfb-upstream-watch (+https://github.com/heliowap/rfb-upstream-watch)";
+// Files the portal publishes; the page itself changes with every visit and is not compared.
+const DOCUMENT = /\.(pdf|xlsx?|zip|xsd|json|docx?|csv)$/i;
 const nameOf = (repo) => repo.split("/")[1];
 
 function client({ fetch, upstreamToken, targetToken, target }) {
@@ -242,22 +250,20 @@ async function readIssue(github, number) {
   }
 }
 
-async function refreshIssue(github, number, change) {
-  const { title, body } = issueFor(change);
+async function refreshIssue(github, number, { title, body }, comment) {
   await github.target(`/issues/${number}`, {
     method: "PATCH",
     body: JSON.stringify({ title, body }),
   });
   await github.target(`/issues/${number}/comments`, {
     method: "POST",
-    body: JSON.stringify({
-      body: `O repositório avançou para \`${short(change.head)}\`. A descrição foi atualizada.`,
-    }),
+    body: JSON.stringify({ body: comment }),
   });
 }
 
-async function createIssue(github, change, warn) {
-  const { title, body } = issueFor(change);
+const advanced = (head) => `O repositório avançou para \`${short(head)}\`. A descrição foi atualizada.`;
+
+async function createIssue(github, { title, body }, warn) {
   const created = await github.target("/issues", {
     method: "POST",
     body: JSON.stringify({ title, body, labels: [LABEL] }),
@@ -300,7 +306,7 @@ async function watchOne(pin, { github, apply, targetReady, today, warn }) {
       }
       const change = await readChange(github, pin, head);
       if (!apply) return { line: `would refresh issue ${number} for ${short(head.sha)}`, notes };
-      await refreshIssue(github, number, change);
+      await refreshIssue(github, number, issueFor(change), advanced(head.sha));
       pin.pending.head = head.sha;
       notes.push(`Atualiza a issue ${number} de ${name} para ${short(head.sha)}`);
       return { line: `refreshed issue ${number} for ${short(head.sha)}`, notes };
@@ -336,14 +342,179 @@ async function watchOne(pin, { github, apply, targetReady, today, warn }) {
   if (open) {
     // A previous run filed it but could not record it here: adopt it.
     number = open.number;
-    if (!open.body.includes(marker(pin.repo, head.sha))) await refreshIssue(github, number, change);
+    if (!open.body.includes(marker(pin.repo, head.sha))) {
+      await refreshIssue(github, number, issueFor(change), advanced(head.sha));
+    }
     said.push(`adopted open issue ${number}`);
   } else {
-    number = await createIssue(github, change, warn);
+    number = await createIssue(github, issueFor(change), warn);
     said.push(`filed issue ${number}`);
   }
   pin.pending = { head: head.sha, issue: number, filedOn: today };
   notes.push(`Registra a issue ${number} para revisar ${name} em ${short(head.sha)}`);
+  return { line: said.join("; "), notes };
+}
+
+/** Address of a published file, without the portal's download suffixes, or null. */
+export function documentUrl(href, page) {
+  let url;
+  try {
+    url = new URL(href.replaceAll("&amp;", "&"), page);
+  } catch {
+    return null;
+  }
+  url.hash = "";
+  url.search = "";
+  url.pathname = url.pathname.replace(/\/(@@download\/file|@@display-file\/file|view)$/, "");
+  return DOCUMENT.test(url.pathname) ? url.href : null;
+}
+
+/**
+ * The files a page links to: normalized address → address to download. The bare address serves
+ * an HTML view that changes on every visit; `@@download/file` serves the file itself.
+ */
+export function documentLinks(html, page) {
+  const links = new Map();
+  for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+    const url = documentUrl(href, page);
+    if (url) links.set(url, `${url}/@@download/file`);
+  }
+  return new Map([...links].toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+}
+
+async function portal(fetch, url) {
+  const response = await fetch(url, { headers: { "User-Agent": PORTAL_AGENT } });
+  // A missing file is a change to review; a server or network error is retried next run.
+  if (response.status >= 500) throw new Error(`the portal answered ${response.status} for ${url}`);
+  return response;
+}
+
+/** Each published file of the page with its SHA-256, or the status that kept it from loading. */
+async function pageFiles(fetch, page) {
+  const response = await portal(fetch, page);
+  if (!response.ok) throw new Error(`the portal answered ${response.status} for ${page}`);
+  const links = documentLinks(await response.text(), page);
+  if (links.size === 0) throw new Error(`no published file found on ${page}; did the page change?`);
+  const files = {};
+  for (const [url, download] of links) {
+    const file = await portal(fetch, download);
+    files[url] = file.ok
+      ? createHash("sha256")
+          .update(Buffer.from(await file.arrayBuffer()))
+          .digest("hex")
+      : `HTTP ${file.status}`;
+  }
+  return files;
+}
+
+export const filesDigest = (files) =>
+  createHash("sha256")
+    .update(
+      Object.entries(files)
+        .map(([url, sum]) => `${url}\t${sum}\n`)
+        .toSorted()
+        .join(""),
+    )
+    .digest("hex");
+
+const fileName = (url) => decodeURIComponent(url.split("/").at(-1));
+
+export function pageIssueFor(pin, files) {
+  const before = pin.reviewed;
+  const added = Object.keys(files).filter((url) => !(url in before));
+  const removed = Object.keys(before).filter((url) => !(url in files));
+  const changed = Object.keys(files).filter((url) => url in before && before[url] !== files[url]);
+  const list = (urls) => urls.map((url) => `- [${fileName(url)}](${url})`);
+  const section = (title, urls) => (urls.length ? [`## ${title} (${urls.length})`, "", ...list(urls), ""] : []);
+  const body = [
+    `${marker(`page:${pin.url}`, filesDigest(files))} -->`,
+    "",
+    `A página [${pin.name}](${pin.url}) do Portal Nacional da NFS-e mudou desde a última revisão, em ${pin.reviewedOn}.`,
+    "",
+    ...section("Arquivos novos", added),
+    ...section("Arquivos retirados da página", removed),
+    ...section("Arquivos alterados no mesmo endereço", changed),
+    "## Como revisar",
+    "",
+    "1. Leia cada arquivo novo ou alterado. Confira a vigência e o ambiente no cronograma: publicar um leiaute ou uma nota técnica não prova que ele está ativo.",
+    "2. Se o arquivo muda o leiaute, um anexo ou uma regra usada na emissão, na prévia ou no DANFSe, atualize as regras, o glossário e a nota de pesquisa. Se ele exige outra versão das calculadoras ou da base, siga o roteiro de atualização dos projetos da Receita. Se nada muda, registre aqui o motivo.",
+    "3. Feche esta issue. Isso encerra a revisão: na execução seguinte, o vigia registra estes arquivos como revisados. Se a página mudar antes disso, esta issue é atualizada.",
+    "",
+  ].join("\n");
+  const counts = [
+    added.length && `+${added.length}`,
+    removed.length && `−${removed.length}`,
+    changed.length && `~${changed.length}`,
+  ].filter(Boolean);
+  return { title: `Portal Nacional: revisar ${pin.name} (${counts.join(" ")})`, body };
+}
+
+/** One watched page. Mutates `pin` (a draft) like `watchOne`. */
+async function watchPage(pin, { github, fetch, apply, targetReady, today, warn }) {
+  const notes = [];
+  const said = [];
+  const files = await pageFiles(fetch, pin.url);
+  const head = filesDigest(files);
+  const key = `page:${pin.url}`;
+
+  if (pin.pending) {
+    const { issue: number } = pin.pending;
+    if (!targetReady) {
+      if (apply) throw new Error(MISSING_TARGET);
+      return { line: `issue ${number} pending; its state needs TARGET_TOKEN and TARGET_REPO`, notes };
+    }
+    const issue = await readIssue(github, number);
+    if (issue?.state === "open") {
+      if (head === filesDigest(pin.pending.files)) {
+        return { line: `issue ${number} open, awaiting review`, notes };
+      }
+      if (!apply) return { line: `would refresh issue ${number}`, notes };
+      await refreshIssue(
+        github,
+        number,
+        pageIssueFor(pin, files),
+        "A página mudou de novo. A descrição foi atualizada.",
+      );
+      pin.pending.files = files;
+      notes.push(`Atualiza a issue ${number} da página ${pin.name}`);
+      return { line: `refreshed issue ${number}`, notes };
+    }
+    if (issue) {
+      said.push(`issue ${number} closed, its files are now reviewed`);
+      notes.push(`Registra a página ${pin.name} como revisada (issue ${number})`);
+      pin.reviewed = pin.pending.files;
+      pin.reviewedOn = (issue.closed_at ?? today).slice(0, 10);
+    } else {
+      said.push(`issue ${number} no longer exists, filing again`);
+      notes.push(`Esquece a issue ${number} da página ${pin.name}, que não existe mais`);
+    }
+    delete pin.pending;
+  }
+
+  if (head === filesDigest(pin.reviewed)) {
+    said.push(`no change in ${Object.keys(files).length} files`);
+    return { line: said.join("; "), notes };
+  }
+  const issue = pageIssueFor(pin, files);
+  if (!apply) {
+    said.push(`would file "${issue.title}"`);
+    return { line: `${said.join("; ")}\n\n${issue.body}`, notes };
+  }
+  if (!targetReady) throw new Error(`changed, but ${MISSING_TARGET}`);
+  const open = await findOpenIssue(github, key);
+  let number;
+  if (open) {
+    number = open.number;
+    if (!open.body.includes(marker(key, head))) {
+      await refreshIssue(github, number, issue, "A página mudou de novo. A descrição foi atualizada.");
+    }
+    said.push(`adopted open issue ${number}`);
+  } else {
+    number = await createIssue(github, issue, warn);
+    said.push(`filed issue ${number}`);
+  }
+  pin.pending = { files, issue: number, filedOn: today };
+  notes.push(`Registra a issue ${number} para revisar a página ${pin.name}`);
   return { line: said.join("; "), notes };
 }
 
@@ -377,6 +548,7 @@ export async function run({
   });
   const context = {
     github,
+    fetch,
     apply,
     targetReady: Boolean(target && targetToken),
     today: now.toISOString().slice(0, 10),
@@ -386,17 +558,21 @@ export async function run({
   const next = structuredClone(pins);
   const notes = [];
   let failed = false;
-  for (const [index, pin] of pins.repos.entries()) {
-    // A failure leaves this repository's pin as it was, so the next run retries it whole.
-    const draft = structuredClone(pin);
+  const watched = [
+    ...pins.repos.map((pin, index) => ({ list: "repos", index, label: pin.repo, check: watchOne })),
+    ...(pins.pages ?? []).map((pin, index) => ({ list: "pages", index, label: pin.url, check: watchPage })),
+  ];
+  for (const { list, index, label, check } of watched) {
+    // A failure leaves this pin as it was, so the next run retries it whole.
+    const draft = structuredClone(pins[list][index]);
     try {
-      const result = await watchOne(draft, context);
-      next.repos[index] = draft;
+      const result = await check(draft, context);
+      next[list][index] = draft;
       notes.push(...result.notes);
       const quiet = result.notes.length === 0 && !result.line.includes("would");
-      log(`${quiet ? "✔" : "●"} ${pin.repo}: ${result.line}`);
+      log(`${quiet ? "✔" : "●"} ${label}: ${result.line}`);
     } catch (error) {
-      warn(`✘ ${pin.repo}: ${error.message}`);
+      warn(`✘ ${label}: ${error.message}`);
       failed = true;
     }
   }

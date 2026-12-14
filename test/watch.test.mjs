@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
 
-import { MISSING_TARGET, keepAliveDue, run } from "../watch.mjs";
+import { createHash } from "node:crypto";
+
+import { MISSING_TARGET, documentLinks, keepAliveDue, run } from "../watch.mjs";
 
 const TARGET = "acme/tracker";
 const SECRETS = { TARGET_REPO: TARGET, TARGET_TOKEN: "target-token", GITHUB_TOKEN: "gh-token" };
@@ -453,6 +455,20 @@ describe("keep-alive", () => {
 });
 
 describe("pins.json", () => {
+  it("lists each Portal Nacional page once, with a checksum or status per file", async () => {
+    const { pages } = JSON.parse(await readFile(new URL("../pins.json", import.meta.url), "utf8"));
+    assert.equal(new Set(pages.map((page) => page.url)).size, pages.length);
+    for (const page of pages) {
+      assert.match(page.url, /^https:\/\/www\.gov\.br\/nfse\//);
+      assert.match(page.reviewedOn, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(Object.keys(page.reviewed).length > 0);
+      for (const [url, sum] of Object.entries(page.reviewed)) {
+        assert.match(url, /^https:\/\/www\.gov\.br\/.+\.\w+$/);
+        assert.match(sum, /^([0-9a-f]{64}|HTTP \d{3})$/);
+      }
+    }
+  });
+
   it("lists each upstream repository once, with a full commit", async () => {
     const { repos } = JSON.parse(await readFile(new URL("../pins.json", import.meta.url), "utf8"));
     assert.equal(new Set(repos.map((entry) => entry.repo)).size, repos.length);
@@ -465,5 +481,146 @@ describe("pins.json", () => {
         assert.ok(Number.isInteger(entry.pending.issue));
       }
     }
+  });
+});
+
+describe("Portal Nacional pages", () => {
+  const PAGE = "https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/rtc";
+  const NT = `${PAGE}/nt-009-se-cgnfse-v1-02.pdf`;
+  const ANEXO = `${PAGE}/anexovi-v1-04-02.xlsx`;
+  const NOVO = `${PAGE}/anexovi-v1-05-00.xlsx`;
+  const digest = (text) =>
+    createHash("sha256").update(Buffer.from(text)).digest("hex");
+
+  /** gov.br stand-in in front of the GitHub fake; `files` maps a download address to content. */
+  function portal(github, files, { pageStatus = 200 } = {}) {
+    const links = Object.keys(files)
+      .map((url) => `<a href="${url.replace("https://www.gov.br", "")}/@@download/file">x</a>`)
+      .join("");
+    return async (url, init = {}) => {
+      if (!url.startsWith("https://www.gov.br/")) return github.fetch(url, init);
+      assert.match(init.headers["User-Agent"], /^rfb-upstream-watch/);
+      if (url === PAGE) {
+        return new Response(`<html><a href="/outra-pagina">p</a>${links}</html>`, {
+          status: pageStatus,
+        });
+      }
+      const file = url.replace(/\/@@download\/file$/, "");
+      if (!(file in files)) return new Response("", { status: 404 });
+      return new Response(files[file], { status: files[file] === null ? 404 : 200 });
+    };
+  }
+
+  const pagePin = (reviewed, extra = {}) => ({
+    name: "Notas técnicas e anexos",
+    url: PAGE,
+    reviewed,
+    reviewedOn: "2026-12-14",
+    ...extra,
+  });
+
+  async function watchPages({ pages, fetch, env = SECRETS, apply = true }) {
+    const out = [];
+    const result = await run({
+      pins: { repos: [], pages },
+      apply,
+      fetch,
+      env,
+      now: NOW,
+      log: (line) => out.push(line),
+      warn: (line) => out.push(line),
+    });
+    const written = result.files["pins.json"] ? JSON.parse(result.files["pins.json"]).pages : null;
+    return { ...result, out: out.join("\n"), written };
+  }
+
+  it("normalizes the download suffixes and ignores links that are not files", () => {
+    const links = documentLinks(
+      '<a href="/a/nt.pdf/@@display-file/file"></a><a href="/a/b.xlsx"></a><a href="/a/b.xlsx/@@download/file"></a><a href="/a/pagina"></a>',
+      PAGE,
+    );
+    assert.deepEqual([...links.keys()], [
+      "https://www.gov.br/a/b.xlsx",
+      "https://www.gov.br/a/nt.pdf",
+    ]);
+  });
+
+  it("does nothing while the files are the reviewed ones", async () => {
+    const github = fakeGitHub({ upstream: {} });
+    const fetch = portal(github, { [NT]: "nt", [ANEXO]: "anexo" });
+    const result = await watchPages({
+      pages: [pagePin({ [NT]: digest("nt"), [ANEXO]: digest("anexo") })],
+      fetch,
+      env: {},
+    });
+    assert.equal(result.failed, false);
+    assert.equal(result.message, null);
+    assert.match(result.out, /no change in 2 files/);
+  });
+
+  it("files one issue listing new, removed and changed files, then records the review", async () => {
+    const github = fakeGitHub({ upstream: {} });
+    const reviewed = { [NT]: digest("nt"), [ANEXO]: digest("anexo") };
+    let fetch = portal(github, { [NT]: "nt v2", [NOVO]: "novo" });
+    const filed = await watchPages({ pages: [pagePin(reviewed)], fetch });
+
+    const issue = github.issues[100];
+    assert.equal(issue.title, "Portal Nacional: revisar Notas técnicas e anexos (+1 −1 ~1)");
+    assert.match(issue.body, /## Arquivos novos \(1\)\n\n- \[anexovi-v1-05-00\.xlsx\]/);
+    assert.match(issue.body, /## Arquivos retirados da página \(1\)\n\n- \[anexovi-v1-04-02\.xlsx\]/);
+    assert.match(issue.body, /## Arquivos alterados no mesmo endereço \(1\)\n\n- \[nt-009/);
+    assert.match(issue.body, /não prova que ele está ativo/);
+    assert.deepEqual(filed.written[0].pending.files, { [NT]: digest("nt v2"), [NOVO]: digest("novo") });
+    assert.deepEqual(filed.written[0].reviewed, reviewed);
+
+    // Same files on the next run: nothing to do while the issue is open.
+    const waiting = await watchPages({ pages: filed.written, fetch });
+    assert.match(waiting.out, /issue 100 open, awaiting review/);
+    assert.equal(waiting.message, null);
+
+    // Changed again before the review: the same issue is refreshed.
+    fetch = portal(github, { [NT]: "nt v3", [NOVO]: "novo" });
+    const refreshed = await watchPages({ pages: filed.written, fetch });
+    assert.match(refreshed.out, /refreshed issue 100/);
+    assert.equal(issue.comments.length, 1);
+    assert.equal(Object.keys(github.issues).length, 1);
+
+    // Closing the issue records the files it covers as reviewed.
+    Object.assign(issue, { state: "closed", closed_at: "2027-03-11T10:00:00Z" });
+    const closed = await watchPages({ pages: refreshed.written, fetch });
+    assert.deepEqual(closed.written[0].reviewed, { [NT]: digest("nt v3"), [NOVO]: digest("novo") });
+    assert.equal(closed.written[0].reviewedOn, "2027-03-11");
+    assert.equal(closed.written[0].pending, undefined);
+    assert.match(closed.out, /no change in 2 files/);
+  });
+
+  it("records a file that stopped loading, but retries a page the portal failed to serve", async () => {
+    const github = fakeGitHub({ upstream: {} });
+    const reviewed = { [NT]: digest("nt") };
+    const missing = await watchPages({
+      pages: [pagePin(reviewed)],
+      fetch: portal(github, { [NT]: null }),
+    });
+    assert.deepEqual(missing.written[0].pending.files, { [NT]: "HTTP 404" });
+
+    const down = await watchPages({
+      pages: [pagePin(reviewed)],
+      fetch: portal(github, { [NT]: "nt" }, { pageStatus: 503 }),
+    });
+    assert.equal(down.failed, true);
+    assert.equal(down.written, null);
+    assert.match(down.out, /the portal answered 503/);
+  });
+
+  it("dry run shows the issue it would file and writes nothing", async () => {
+    const github = fakeGitHub({ upstream: {} });
+    const result = await watchPages({
+      pages: [pagePin({})],
+      fetch: portal(github, { [NT]: "nt" }),
+      apply: false,
+      env: {},
+    });
+    assert.deepEqual(result.files, {});
+    assert.match(result.out, /would file "Portal Nacional: revisar Notas técnicas e anexos \(\+1\)"/);
   });
 });
