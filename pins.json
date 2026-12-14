@@ -15,5 +15,31 @@
       "reviewed": "8d79e6b2f7fad6375340afcb51c85ed370c64a14",
       "reviewedOn": "2026-12-07"
     }
+  ],
+  "pages": [
+    {
+      "path": "pt-br/biblioteca/documentacao-tecnica/rtc",
+      "name": "Notas técnicas e anexos da Reforma Tributária do Consumo",
+      "reviewed": null,
+      "reviewedOn": null
+    },
+    {
+      "path": "pt-br/biblioteca/documentacao-tecnica/documentacao-atual",
+      "name": "Leiaute e documentação de produção",
+      "reviewed": null,
+      "reviewedOn": null
+    },
+    {
+      "path": "pt-br/biblioteca/documentacao-tecnica/producao-restrita",
+      "name": "Documentação da Produção Restrita",
+      "reviewed": null,
+      "reviewedOn": null
+    },
+    {
+      "path": "pt-br/biblioteca/documentacao-tecnica/atualizacoes-e-implantacoes/cronograma-das-releases-da-nota-tecnica-009",
+      "name": "Cronograma das releases da Nota Técnica 009",
+      "reviewed": null,
+      "reviewedOn": null
+    }
   ]
 }
