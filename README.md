@@ -1,13 +1,21 @@
 # rfb-upstream-watch
 
-Vigia os repositórios públicos da Receita Federal no GitHub e abre uma issue de revisão num
-tracker privado quando um deles muda.
+Vigia os repositórios públicos da Receita Federal no GitHub e as páginas do Portal Nacional da
+NFS-e que publicam notas técnicas, anexos e leiautes, e abre uma issue de revisão num tracker
+privado quando um deles muda.
 
 | Repositório vigiado                               |
 | ------------------------------------------------- |
 | `ReceitaFederal/calculadora-rtc-regime-regular`   |
 | `ReceitaFederal/calculadora-rtc-simples-nacional` |
 | `ReceitaFederal/calculadora-rtc-gerador-danfse`   |
+
+| Página do Portal Nacional da NFS-e (`www.gov.br/nfse/`)                                    |
+| ------------------------------------------------------------------------------------------ |
+| `pt-br/biblioteca/documentacao-tecnica/rtc`: notas técnicas e anexos da RTC                |
+| `pt-br/biblioteca/documentacao-tecnica/documentacao-atual`: leiaute e manuais de produção  |
+| `pt-br/biblioteca/documentacao-tecnica/producao-restrita`: documentação da Produção Restrita |
+| `pt-br/biblioteca/documentacao-tecnica/atualizacoes-e-implantacoes/cronograma-das-releases-da-nota-tecnica-009` |
 
 ## Como funciona
 
@@ -30,6 +38,22 @@ Fechar a issue é o único passo humano: a execução seguinte grava a revisão 
 A issue lista os commits novos e os arquivos alterados por tipo: tabelas em SQL, XSD, notas
 técnicas, casos de teste e código. Se o histórico foi reescrito, ela avisa e lista os commits
 mais recentes.
+
+### Páginas do portal
+
+O portal roda Plone 6 e responde cada página também em `++api++`, com o texto em blocos e os
+arquivos da pasta. O vigia guarda em `pins.json` o retrato revisado de cada página: os arquivos
+(título, endereço, tamanho e data de modificação) e o texto, linha por linha, com o endereço de
+cada link. A data de modificação da própria página fica fora da comparação, porque muda também
+em ajustes de apresentação. O ciclo de revisão é o mesmo dos repositórios; a issue lista os
+arquivos novos, retirados e substituídos e as linhas do texto que entraram e saíram.
+
+A primeira execução abre uma issue de primeira revisão com todos os arquivos publicados. Fechá-la
+registra a lista atual como referência.
+
+Uma publicação não comprova que a mudança está ativa num ambiente: a issue lembra de conferir o
+cronograma e a Produção Restrita antes de mudar qualquer regra. Nada do tracker privado chega ao
+vigia: ele só lê páginas públicas.
 
 ## Agendamento
 

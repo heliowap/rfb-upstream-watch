@@ -1,4 +1,5 @@
-// Upstream watch: turns changes in the Receita Federal's official repositories into review issues.
+// Upstream watch: turns changes in the Receita Federal's official repositories, and in the
+// Portal Nacional da NFS-e pages that publish technical notes and layouts, into review issues.
 //
 // pins.json keeps, per upstream repository, the commit whose rules were last reviewed
 // (`reviewed`) and, while a review is open, the head it covers and the issue filed for it
@@ -22,6 +23,8 @@
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+
+import { pageIssue, pageMarker, readPage } from "./portal.mjs";
 
 const API = "https://api.github.com";
 const LABEL = "needs-triage";
@@ -221,11 +224,11 @@ export function issueFor(change) {
   };
 }
 
-/** An open issue already filed for this repository, if the last run lost track of it. */
-async function findOpenIssue(github, repo) {
+/** An open issue already filed under this marker, if the last run lost track of it. */
+async function findOpenIssue(github, prefix) {
   for (let page = 1; page <= 10; page += 1) {
     const issues = await github.target(`/issues?state=open&per_page=100&page=${page}`);
-    const found = issues.find((issue) => !issue.pull_request && issue.body?.includes(marker(repo)));
+    const found = issues.find((issue) => !issue.pull_request && issue.body?.includes(prefix));
     if (found) return found;
     if (issues.length < 100) return null;
   }
@@ -242,22 +245,20 @@ async function readIssue(github, number) {
   }
 }
 
-async function refreshIssue(github, number, change) {
-  const { title, body } = issueFor(change);
+async function refreshIssue(github, number, { title, body }, comment) {
   await github.target(`/issues/${number}`, {
     method: "PATCH",
     body: JSON.stringify({ title, body }),
   });
   await github.target(`/issues/${number}/comments`, {
     method: "POST",
-    body: JSON.stringify({
-      body: `O repositório avançou para \`${short(change.head)}\`. A descrição foi atualizada.`,
-    }),
+    body: JSON.stringify({ body: comment }),
   });
 }
 
-async function createIssue(github, change, warn) {
-  const { title, body } = issueFor(change);
+const advanced = (head) => `O repositório avançou para \`${short(head)}\`. A descrição foi atualizada.`;
+
+async function createIssue(github, { title, body }, warn) {
   const created = await github.target("/issues", {
     method: "POST",
     body: JSON.stringify({ title, body, labels: [LABEL] }),
@@ -300,7 +301,7 @@ async function watchOne(pin, { github, apply, targetReady, today, warn }) {
       }
       const change = await readChange(github, pin, head);
       if (!apply) return { line: `would refresh issue ${number} for ${short(head.sha)}`, notes };
-      await refreshIssue(github, number, change);
+      await refreshIssue(github, number, issueFor(change), advanced(head.sha));
       pin.pending.head = head.sha;
       notes.push(`Atualiza a issue ${number} de ${name} para ${short(head.sha)}`);
       return { line: `refreshed issue ${number} for ${short(head.sha)}`, notes };
@@ -331,19 +332,94 @@ async function watchOne(pin, { github, apply, targetReady, today, warn }) {
   }
   if (!targetReady) throw new Error(`moved to ${short(head.sha)}, but ${MISSING_TARGET}`);
 
-  const open = await findOpenIssue(github, pin.repo);
+  const open = await findOpenIssue(github, marker(pin.repo));
   let number;
   if (open) {
     // A previous run filed it but could not record it here: adopt it.
     number = open.number;
-    if (!open.body.includes(marker(pin.repo, head.sha))) await refreshIssue(github, number, change);
+    if (!open.body.includes(marker(pin.repo, head.sha))) {
+      await refreshIssue(github, number, issueFor(change), advanced(head.sha));
+    }
     said.push(`adopted open issue ${number}`);
   } else {
-    number = await createIssue(github, change, warn);
+    number = await createIssue(github, issueFor(change), warn);
     said.push(`filed issue ${number}`);
   }
   pin.pending = { head: head.sha, issue: number, filedOn: today };
   notes.push(`Registra a issue ${number} para revisar ${name} em ${short(head.sha)}`);
+  return { line: said.join("; "), notes };
+}
+
+/**
+ * One page of the Portal Nacional da NFS-e, with the same review cycle as a repository. The pin
+ * keeps the reviewed snapshot, so the issue can say which documents and lines changed.
+ */
+async function watchOnePage(pin, { github, apply, targetReady, today, warn, fetch }) {
+  const notes = [];
+  const said = [];
+  const current = await readPage(fetch, pin.path);
+  const short = current.fingerprint.slice(0, 7);
+
+  if (pin.pending) {
+    const { issue: number } = pin.pending;
+    if (!targetReady) {
+      if (apply) throw new Error(MISSING_TARGET);
+      return { line: `issue ${number} pending; its state needs TARGET_TOKEN and TARGET_REPO`, notes };
+    }
+    const issue = await readIssue(github, number);
+    if (issue?.state === "open") {
+      if (current.fingerprint === pin.pending.snapshot.fingerprint) {
+        return { line: `issue ${number} open, awaiting review of ${short}`, notes };
+      }
+      if (!apply) return { line: `would refresh issue ${number} for ${short}`, notes };
+      await refreshIssue(
+        github,
+        number,
+        pageIssue(pin, pin.reviewed, current, pin.reviewedOn),
+        "A página mudou de novo. A descrição foi atualizada.",
+      );
+      pin.pending.snapshot = current;
+      notes.push(`Atualiza a issue ${number} de ${pin.name}`);
+      return { line: `refreshed issue ${number} for ${short}`, notes };
+    }
+    if (issue) {
+      said.push(`issue ${number} closed, page reviewed`);
+      notes.push(`Registra ${pin.name} como revisada (issue ${number})`);
+      pin.reviewed = pin.pending.snapshot;
+      pin.reviewedOn = (issue.closed_at ?? today).slice(0, 10);
+    } else {
+      said.push(`issue ${number} no longer exists, filing again`);
+      notes.push(`Esquece a issue ${number} de ${pin.name}, que não existe mais`);
+    }
+    delete pin.pending;
+  }
+
+  if (pin.reviewed?.fingerprint === current.fingerprint) {
+    said.push("no change since the review");
+    return { line: said.join("; "), notes };
+  }
+
+  const issue = pageIssue(pin, pin.reviewed, current, pin.reviewedOn);
+  if (!apply) {
+    said.push(`would file "${issue.title}"`);
+    return { line: `${said.join("; ")}\n\n${issue.body}`, notes };
+  }
+  if (!targetReady) throw new Error(`changed, but ${MISSING_TARGET}`);
+
+  const open = await findOpenIssue(github, pageMarker(pin.path));
+  let number;
+  if (open) {
+    number = open.number;
+    if (!open.body.includes(pageMarker(pin.path, current.fingerprint))) {
+      await refreshIssue(github, number, issue, "A página mudou de novo. A descrição foi atualizada.");
+    }
+    said.push(`adopted open issue ${number}`);
+  } else {
+    number = await createIssue(github, issue, warn);
+    said.push(`filed issue ${number}`);
+  }
+  pin.pending = { issue: number, filedOn: today, snapshot: current };
+  notes.push(`Registra a issue ${number} para revisar ${pin.name}`);
   return { line: said.join("; "), notes };
 }
 
@@ -397,6 +473,20 @@ export async function run({
       log(`${quiet ? "✔" : "●"} ${pin.repo}: ${result.line}`);
     } catch (error) {
       warn(`✘ ${pin.repo}: ${error.message}`);
+      failed = true;
+    }
+  }
+
+  for (const [index, pin] of (pins.pages ?? []).entries()) {
+    const draft = structuredClone(pin);
+    try {
+      const result = await watchOnePage(draft, { ...context, fetch });
+      next.pages[index] = draft;
+      notes.push(...result.notes);
+      const quiet = result.notes.length === 0 && !result.line.includes("would");
+      log(`${quiet ? "✔" : "●"} gov.br ${pin.path}: ${result.line}`);
+    } catch (error) {
+      warn(`✘ gov.br ${pin.path}: ${error.message}`);
       failed = true;
     }
   }
