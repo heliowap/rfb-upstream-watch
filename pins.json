@@ -265,8 +265,8 @@
         "issue": 261,
         "filedOn": "2026-12-15",
         "snapshot": {
-          "fingerprint": "8116dfd9f3a0bd943a4fe9745f37092e4fc106abbece2ee56ba8c493a4c4b0ba",
-          "modified": "2026-12-10T17:35:19+00:00",
+          "fingerprint": "36f4b5292b6bd7ffe8bd0cf37ab053b4edf22b84e3bb0daf3417f112fecb1984",
+          "modified": "2026-12-16T21:44:43+00:00",
           "documents": [
             {
               "title": "anexo-a-municipio-ibge-paises-iso2-snnfse-v1.00-20251210.xlsx",
@@ -285,6 +285,12 @@
               "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-c-indop-ibscbs-snnfse-v1.01.xlsx",
               "size": "13.4 KB",
               "modified": "2026-11-25T20:54:37+00:00"
+            },
+            {
+              "title": "anexo-i-sefin-adn-dps-nfse-snnfse-v1.02-20261210.xlsx",
+              "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-i-sefin-adn-dps-nfse-snnfse-v1-02-20261210.xlsx",
+              "size": "250.6 KB",
+              "modified": "2026-12-16T20:07:41+00:00"
             },
             {
               "title": "anexo-i-sefin-adn-dps-nfse-snnfse-v1.01-20260209.xlsx",
@@ -329,12 +335,6 @@
               "modified": "2026-11-25T21:01:16+00:00"
             },
             {
-              "title": "ANEXO_I-SEFIN_ADN-DPS_NFSe-SNNFSe-v1.02-20261210",
-              "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_i-sefin_adn-dps_nfse-snnfse-v1-02-20261210.xlsx",
-              "size": "250.6 KB",
-              "modified": "2026-12-10T17:35:25+00:00"
-            },
-            {
               "title": "esquemas-xsd-v1.01-20260209.zip",
               "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.01-20260209.zip",
               "size": "64.1 KB",
@@ -347,22 +347,10 @@
               "modified": "2026-12-09T01:25:44+00:00"
             },
             {
-              "title": "guia-emissor-publico-nacional-web-snnfse-ern-v1.3-20261031.pdf",
-              "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/guia-emissor-publico-nacional-web-snnfse-ern-v1.3-20261031.pdf",
-              "size": "6.8 MB",
-              "modified": "2026-11-25T20:17:16+00:00"
-            },
-            {
               "title": "guia-emissor-publico-nacional-web-snnfse-erv-v1.4-20261208-20261208.pdf",
               "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/guia-emissor-publico-nacional-web-snnfse-erv-v1.4-20261208.pdf",
               "size": "6.6 MB",
               "modified": "2026-12-09T12:00:54+00:00"
-            },
-            {
-              "title": "guia-painel-administrativo-municipal-snnfse-v1.2-20251001.pdf",
-              "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/guia-painel-administrativo-municipal-snnfse-v1.2-20251001.pdf",
-              "size": "13.4 MB",
-              "modified": "2026-11-25T20:18:27+00:00"
             },
             {
               "title": "guia-painel-administrativo-municipal-snnfse-v1.4-20261208.pdf",
@@ -410,48 +398,7 @@
           "text": [
             "Documentação Atual (Produção)",
             "Aqui são dispostos os guias, manuais e anexos atuais de Produção da plataforma NFS-e.",
-            "Atualmente, encontram-se em operação, de forma paralela, dois endpoints de Produção para emissão pela Sefin Nacional e compartilhamento com o ADN: versões 1.01 (NT004+NT007) e 1.02 (NT009) do layout. Apenas os itens relacionados na primeira tabela abaixo possuem versões específicas para cada ambiente, sendo os demais componentes comuns a ambos. Toda a parte web da plataforma NFS-e foi atualizada e já reflete as evoluções da NT009: Emissor Nacional, Painel Municipal e Consulta Pública",
-            "Documentos e endpoints específicos de cada ambiente",
-            "Ambiente 1 Sefin Nacional v1.01 · ADN v1.01",
-            "Ambiente 2 Sefin Nacional v1.02 · ADN v1.02",
-            "Documentos",
-            "Esquemas XSD",
-            "NFSe-ESQUEMAS_XSD-v1.01 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.01-20260209.zip>",
-            "NFSe-ESQUEMAS_XSD-v1.02 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/esquemas-xsd-v1.02-20261208.zip>",
-            "Anexo I DPS e NFS-e",
-            "ANEXO_I-SEFIN_ADN-DPS_NFSe-SNNFSe-v1.01 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-i-sefin-adn-dps-nfse-snnfse-v1.01-20260209.xlsx>",
-            "ANEXO_I-SEFIN_ADN-DPS_NFSe-SNNFSe-v1.02 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo_i-sefin_adn-dps_nfse-snnfse-v1-02-20261210.xlsx>",
-            "Anexo II Pedido de registro de evento",
-            "ANEXO_II-SEFIN_ADN-PEDREGEVT_EVT-SNNFSe-v1.01 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.01-20260122.xlsx>",
-            "ANEXO_II-SEFIN_ADN-PEDREGEVT_EVT-SNNFSe-v1.02 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-ii-sefin-adn-pedregevt-evt-snnfse-v1.02-20261208.xlsx>",
-            "Endpoints",
-            "Sefin Nacional",
-            "https://sefin.nfse.gov.br/SefinNacional/docs/index <https://sefin.nfse.gov.br/SefinNacional/docs/index>",
-            "https://sefin.nfse.gov.br/v2/docs/index <https://sefin.nfse.gov.br/v2/docs/index>",
-            "ADN",
-            "https://adn.nfse.gov.br/docs/index.html <https://adn.nfse.gov.br/docs/index.html>",
-            "https://adn.nfse.gov.br/v2/docs/index.html <https://adn.nfse.gov.br/v2/docs/index.html>",
-            "Documentos comuns aos dois ambientes",
-            "Categoria",
-            "Documentos",
-            "Guias",
-            "Guia do Emissor Público Nacional Web </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/guia-emissor-publico-nacional-web-snnfse-erv-v1.4-20261208.pdf>",
-            "Guia do Painel Administrativo Municipal </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/guia-painel-administrativo-municipal-snnfse-v1.4-20261208.pdf>",
-            "Manuais",
-            "API - Manual de Contribuintes - Emissor Público </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-contribuintes-emissor-publico-api-snnfse-v1.0-20250317.pdf>",
-            "API - Manual de Contribuintes - Guia de Utilização das APIs do ADN - versão 1.1 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-contribuintes-api-adn-snnfse-v1-1-20261103.pdf>",
-            "API - Manual de Contribuintes - Emissor Público Nacional - Emissão por Decisão Administrativa ou Judicial </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-contribuintes-emissor-publico-api-emissao-decisao-administrativa-judicial-v1.0-20260126.pdf>",
-            "API - Manual de Municípios - ADN (Compartilhamento) </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-municipios-api-adn-snnfse-v2.0-20251125.pdf>",
-            "API - Manual de Municípios - CNC (Cadastro Nacional de Contribuintes) </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-municipios-cnc-api-snnfse-v1.0-20250325.pdf>",
-            "API - Manual de Municípios - Emissor Público </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/manual-municipios-emissor-publico-api-snnfse-v1.0-20250317.pdf>",
-            "Anexos de Domínio A, B e C",
-            "ANEXO_A-MUNICIPIO_IBGE-PAISES_ISO2-v1.00-SNNFSe </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-a-municipio-ibge-paises-iso2-snnfse-v1.00-20251210.xlsx>",
-            "ANEXO_B-NBS2-LISTA_SERVICO_NACIONAL-SNNFSe-v1.01 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-b-nbs2-lista-servico-nacional-snnfse-v1.01-20260122.xlsx>",
-            "ANEXO_C-INDOP_IBSCBS-SNNFSe-v1.01 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-c-indop-ibscbs-snnfse-v1.01.xlsx>",
-            "Anexos de Layout III, IV e V",
-            "ANEXO_III-CNC-SNNFSe-v1.00 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-iii-cnc-snnfse-v1.00-20251216.xlsx>",
-            "ANEXO_IV-ADN-SNNFSe-v1.00 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-iv-adn-snnfse-v1.00-20251216.xlsx>",
-            "ANEXO_V-PAINEL_ADM_MUNICIPAL-SNNFSe-v1.00 </nfse/pt-br/biblioteca/documentacao-tecnica/documentacao-atual/anexo-v-painel-adm-municipal-snnfse-v1.00-20251216.xlsx>"
+            "Atualmente, encontram-se em operação, de forma paralela, dois endpoints de Produção para emissão pela Sefin Nacional e compartilhamento com o ADN: versões 1.01 (NT004+NT007) e 1.02 (NT009) do layout. Apenas os itens relacionados na primeira tabela abaixo possuem versões específicas para cada ambiente, sendo os demais componentes comuns a ambos. Toda a parte web da plataforma NFS-e foi atualizada e já reflete as evoluções da NT009: Emissor Nacional, Painel Municipal e Consulta Pública"
           ]
         }
       }
@@ -581,28 +528,14 @@
         "issue": 263,
         "filedOn": "2026-12-15",
         "snapshot": {
-          "fingerprint": "bf3a84aa1f9ef42b302d88f3a34116f91451a2442bdfb784e0c055f22b31b728",
-          "modified": "2026-12-09T11:22:12+00:00",
+          "fingerprint": "3e592aa0ce6c6fb9ba3b84cd43e520bec18fe478d44de03ff75bb611a9558805",
+          "modified": "2026-12-16T14:29:05+00:00",
           "documents": [],
           "text": [
             "Cronograma das Releases da Nota Técnica 009",
+            "Cronograma das Releases da Nota Técnica 009",
             "O quadro abaixo mostra o cronograma inicial de implantação das evoluções da Nota Técnica 009 nos ambientes de Produção Restrita (homologações/testes) e de Produção. Eventuais alterações do cronograma proposto serão publicadas neste Portal.",
             "A notícia contendo as informações desta página pode ser lida aqui </nfse/pt-br/noticias/cgnfs-e-informa-disponibilizado-no-ambiente-de-testes-o-release-2-das-evolucoes-da-nota-tecnica-009>.",
-            "Release",
-            "Entrada em Produção Restrita",
-            "Entrada em Produção",
-            "Release 1",
-            "20/10/2026 Implantado",
-            "08/12/2026 Implantado",
-            "Release 2 **",
-            "24/11/2026 Implantado",
-            "08/12/2026 Implantado",
-            "Release 3 ***",
-            "07/12/2026 Implantado",
-            "08/12/2026 Implantado",
-            "Release 4",
-            "24/12/2026",
-            "24/12/2026",
             "** Em relação à Release 2, a funcionalidade de Procurações e Alternância de Perfis já foi disponibilizada em ambiente de Produção em 31/10/2026.",
             "*** Em relação à Release 3, a nova tabela de códigos \"cIndOp\" (AnexoVII-IndOp_IBSCBS_v1.03.00) foi disponibilizada em Produção Restrita em 27/11/2026 com data de vigência iniciando em 01/11/2026.",
             "*** Ainda em relação à Release 3, o Emissor Web para os Novos Fatos Geradores (99.02 a 99.05) ainda não foi disponibilizado nos ambientes de Produção Restrita e Produção. A implantação está prevista para 11/12/2026.",
