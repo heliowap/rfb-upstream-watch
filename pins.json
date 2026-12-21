@@ -26,14 +26,20 @@
         "issue": 260,
         "filedOn": "2026-12-15",
         "snapshot": {
-          "fingerprint": "948ce0e539f02a6968a315143b5e31e21eac75a356c1476d903fe52502295ee8",
-          "modified": "2026-12-17T12:25:28+00:00",
+          "fingerprint": "67654b0d4526853dfba8a956db6b2c006bf826150c7c6739ba1b922925d295ad",
+          "modified": "2026-12-19T01:33:04+00:00",
           "documents": [
             {
               "title": "Anexo_VIII-Tabela-Correlação-v01.02.00-20261026.xlsx",
               "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx",
               "size": "148.1 KB",
               "modified": "2026-10-26T18:25:29+00:00"
+            },
+            {
+              "title": "ANEXO_X-SNNFSeDigi-v1.00 1.xlsx",
+              "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_x-snnfsedigi-v1-00-1.xlsx",
+              "size": "25.2 KB",
+              "modified": "2026-12-19T01:27:28+00:00"
             },
             {
               "title": "AnexoVI-LeiautesRN_RTC_IBSCBS-V1.00.01",
@@ -204,6 +210,12 @@
               "modified": "2026-12-02T21:00:57+00:00"
             },
             {
+              "title": "NT 011- SE-CGNFSe - V1.0.pdf",
+              "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-011-se-cgnfse-v1-0.pdf",
+              "size": "460.0 KB",
+              "modified": "2026-12-19T01:27:27+00:00"
+            },
+            {
               "title": "Esquemas XSD AnexoVI-LeiautesRN_RTC_IBSCBS-V1.01.02",
               "url": "/nfse/pt-br/biblioteca/documentacao-tecnica/rtc/pl_nfse_nt04_rtcv101-esquemas.zip",
               "size": "35.2 KB",
@@ -212,52 +224,7 @@
           ],
           "text": [
             "RTC",
-            "Documentação Técnica com Atualizações da Reforma Tributária do Consumo: Grupos \"IBSCBS\".",
-            "Nota Técnica SE/CGNFS-e nº 008 versão 1.03.01 (15/12/2026) </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-008-se-cgnfse-danfse-20261215-v-1-03-01.pdf>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre o DANFSe.",
-            "Nota Técnica SE/CGNFS-e nº 009 versão 1.02 (23/10/2026) </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-009-se-cgnfse-v1-02.pdf>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre as adequações do layout da NFS-e, dado o contexto da Reforma Tributária do Consumo.",
-            "AnexoVI-LeiautesRN_RTC_IBSCBS-v1.04.02 - NT009 v1.02 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-04-02-nt009.xlsx>",
-            "AnexoVII-IndOp_IBSCBS_v1.03.00 - NT009 v1.01 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovii-indop_ibscbs_v1-03-00-nt009.xlsx>",
-            "Anexo VIII versão 1.02.00 (26/10/2026) - Correlação entre Item de Serv., NBS, cClassTrib e cIndOp (AnexoVII) </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexo_viii-tabela-correlacao-v01-02-00-20261026.xlsx>",
-            "ATENÇÃO: Este Anexo é apenas um trabalho inicial, ainda em desenvolvimento;",
-            "NÃO HÁ REGRAS DE NEGÓCIO BASEADAS NESTE ANEXO NO AMBIENTE DO PILOTO RTC (PRODUÇÃO RESTRITA) NEM EM PRODUÇÃO;",
-            "Estamos recebendo sugestões acerca de suas informações. Elas podem ser endereçadas para a caixamunicipios.nfs-e@rfb.gov.br <mailto:municipios.nfs-e@rfb.gov.br?subject=AnexoVIII - Sugestão> (sugere-se dispor \"AnexoVIII\" no título do e-mail).",
-            "Nota Técnica 010 SE/CGNFS-e nº 010 versão 1.00 </nfse/pt-br/nfs-e-via/documentacao-tecnica/notas-tecnicas/nt-010-se-cgnfse-leiaute-nfse-via-v-1.00.pdf>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre as adequações do leiaute da NFS-e Via e do Evento de Manifestação do Adquirente.",
-            "A documentação relacionada está neste link </nfse/pt-br/nfs-e-via/documentacao-tecnica>.",
-            "Anexo VIII versão 1.01.00 - Correlação entre Item de Serv., NBS, cClassTrib e cIndOp (AnexoVII) </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexoviii-correlacaoitemnbsindopcclasstrib_ibscbs_v1-00-00.xlsx>",
-            "Este Anexo é apenas um trabalho inicial, ainda em desenvolvimento;",
-            "Não há regras de negócio baseadas neste anexo no ambiente do Piloto RTC (Produção Restrita) nem em Produção;",
-            "Estamos recebendo sugestões acerca de suas informações. Elas podem ser endereçadas para a caixamunicipios.nfs-e@rfb.gov.br <mailto:atendimento.nfs-e@rfb.gov.br?subject=AnexoVIII - Sugestão> (sugere-se dispor \"AnexoVIII\" no título do e-mail).",
-            "Nota Técnica SE/CGNFS-e nº 007 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-007-se-cgnfse-v1-0.pdf>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre as adequações do layout da NFS-e e esclarecimentos acerca da plataforma NFS-e.",
-            "AnexoVI-LeiautesRN_RTC_IBSCBS-V1.03.00 – NT007 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-03-00-2013-nt007.xlsx>",
-            "AnexoVII-IndOp_IBSCBS_V1.01.00 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovii-indop_ibscbs_v1-01-00.xlsx>",
-            "Nota Técnica SE/CGNFS-e nº 006 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-006-se-cgnfse-leiaute-nfse-via.pdf>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre as adequações do layout da NFS-e Via, dado o contexto da Reforma Tributária do Consumo.",
-            "A documentação relacionada está neste link </nfse/pt-br/nfs-e-via/documentacao-tecnica>.",
-            "AnexoVIII versão 1.00.00 - Correlação entre Item de Serviço, NBS, cClassTrib e cIndOp (AnexoVII) </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexoviii-correlacaoitemnbsindopcclasstrib_ibscbs_v1-01-00.xlsx>",
-            "Este Anexo é apenas um trabalho inicial, ainda em desenvolvimento;",
-            "Não há regras de negócio baseadas neste anexo no ambiente do Piloto RTC (Produção Restrita) e nem haverá em Produção, quando o ambiente RTC estiver disponível em 1º de janeiro de 2026;",
-            "Estamos recebendo sugestões acerca de suas informações. Elas podem ser endereçadas para a caixamunicipios.nfs-e@rfb.gov.br <mailto:atendimento.nfs-e@rfb.gov.br?subject=AnexoVIII - Sugestão> (sugere-se dispor \"AnexoVIII\" no título do e-mail).",
-            "Nota Técnica SE/CGNFS-e nº 005 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-005-se-cgnfse-novo-layout-rtc.pdf>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre as adequações do layout da NFS-e, dado o contexto da Reforma Tributária do Consumo.",
-            "Esta versão NÃO estará disponível em ambiente de Produção em janeiro de 2026. A data de sua futura disponibilização será publicada neste portal.",
-            "AnexoVI-LeiautesRN_RTC_IBSCBS-V1.02.01 - NT005 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovi-leiautesrn_rtc_ibscbs-v1-02-00.xlsx>",
-            "Nota Técnica SE/CGNFS-e nº 004 </nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/nt-004-se-cgnfse-novo-layout-rtc-v2-00-20251210.pdf>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre as adequações do layout da NFS-e, dado o contexto da Reforma Tributária do Consumo.",
-            "Esta versão está disponível no ambiente de Produção Restrita (homologação/testes) desde 10 de dezembro de 2025, sendo a versão do piloto disponível para testes. Sua documentação completa pode ser acessada aqui </nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita>;",
-            "Esta versão será disponibilizada no ambiente de produção da NFS-e a partir de 5 de janeiro de 2026.",
-            "AnexoVI-LeiautesRN_RTC_IBSCBS-V1.01.03 - NT004 </nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/anexovi-leiautesrn_rtc_ibscbs-v1-01-03-nt004.xlsx>",
-            "AnexoVII-IndOp_IBSCBS_V1.00.00 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/anexovii-indop_ibscbs_v1-00-00.xlsx>",
-            "Esquemas XSD - AnexoVI-LeiautesRN_RTC_IBSCBS-V1.01.03 - NT004 </nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/nfse-esquemas_xsd-rtc-v1-00-20251210.zip>",
-            "Nota Técnica SE/CGNFS-e nº 003 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nt-003-1-2-se-cgnfse-novo-layout-rtc.pdf>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre as adequações do layout da NFS-e, dado o contexto da Reforma Tributária do Consumo.",
-            "Nota Técnica SE/CGNFS-e nº 002 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nota-tecnica-se-cgnfs-e-no-002-de-28-de-fevereiro-de-2025>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre as adequações do layout da NFS-e, dado o contexto da Reforma Tributária do Consumo.",
-            "Nota Técnica SE/CGNFS-e nº 001 </nfse/pt-br/biblioteca/documentacao-tecnica/rtc/nota-tecnica-001-se-cgnfse-novo-layout-rtc.pdf>",
-            "Nota Técnica da Secretaria-Executiva do Comitê Gestor da NFS-e (SE/NFS-e) que dispõe sobre as adequações do layout da NFS-e, dado o contexto da Reforma Tributária do Consumo."
+            "Documentação Técnica com Atualizações da Reforma Tributária do Consumo: Grupos \"IBSCBS\"."
           ]
         }
       }
